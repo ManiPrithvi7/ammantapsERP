@@ -4,24 +4,30 @@
 # whose schema and Redis actually work.
 #
 # Usage: ./scripts/test-api.sh [BASE_URL] [USER] [PASSWORD] [SITE]
-# Defaults: http://localhost:8080 Administrator admin frontend
+# Defaults: http://localhost:<ERPNEXT_PORT or 8080> Administrator admin <see below>
 #
-# Read ERPNEXT_* from .env when present so the site name always matches the one the
-# container was configured with - Frappe resolves sites by the Host header, and a
-# mismatch answers 404, not an auth error.
+# Frappe resolves sites by the Host header and a mismatch answers 404, not an auth
+# error, so the site name has to be right: the fourth argument, else ERPNEXT_SITE_NAME
+# from .env when testing localhost, else the host in BASE_URL.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BASE_URL="${1:-http://localhost:${ERPNEXT_PORT:-8080}}"
 USER="${2:-Administrator}"
 PASS="${3:-admin}"
-SITE="${4:-frontend}"
 
-if [ -f "$HERE/../.env" ]; then
-  SITE="$(sed -n 's/^ERPNEXT_SITE_NAME=//p' "$HERE/../.env" | head -1)"
-  SITE="${SITE:-frontend}"
-fi
+env_get() { sed -n "s/^$1=//p" "$HERE/../.env" 2>/dev/null | head -1 | tr -d '"'; }
+ENV_SITE="$(env_get ERPNEXT_SITE_NAME)"
+BASE_URL="${1:-http://localhost:${ERPNEXT_PORT:-$(env_get ERPNEXT_PORT)}}"
 BASE_URL="${BASE_URL%/}"
+URL_HOST="$(printf '%s' "$BASE_URL" | sed -E 's#^[a-z]+://##; s#[:/].*$##')"
+# .env describes the *local* stack, so it only speaks for the site name when the
+# target is local. Against any other host, the hostname itself wins - entrypoint.sh
+# names a deployed site after RENDER_EXTERNAL_HOSTNAME, so `Host` must match it or
+# every request 404s for a reason that has nothing to do with the database.
+case "$URL_HOST" in
+  localhost|127.0.0.1) SITE="${4:-${ENV_SITE:-frontend}}" ;;
+  *)                   SITE="${4:-$URL_HOST}" ;;
+esac
 
 COOKIE="$(mktemp)"
 trap 'rm -f "$COOKIE"' EXIT

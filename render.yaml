@@ -16,7 +16,11 @@ services:
     runtime: docker
     region: frankfurt
     plan: free
-    repo: https://github.com/CHANGE-ME/sample-erp
+    # This directory is the repo, already pushed on `main`. `.env` is gitignored and
+    # not tracked, so the credentials stay out of it - everything the service needs
+    # at runtime arrives through the envVars below. If the repo is private, Render
+    # needs the GitHub app installed on it; a personal access token does not work.
+    repo: https://github.com/ManiPrithvi7/ammantapsERP.git
     branch: main
     dockerfilePath: ./Dockerfile
     autoDeploy: true
@@ -29,16 +33,51 @@ services:
     envVars:
       - key: DB_TYPE
         value: postgres
-      - key: ERPNEXT_SITE_NAME
-        value: frontend
-      # Render injects PORT; entrypoint.sh binds gunicorn to it.
+
+      # ERPNEXT_SITE_NAME is intentionally NOT set here. Frappe resolves the site
+      # from the Host header, so the site name must equal the hostname a browser
+      # actually sends - which is sample-erp.onrender.com, and is not knowable until
+      # the service exists (and changes again if you attach a custom domain or
+      # Render picks a different subdomain because the name was taken). entrypoint.sh
+      # therefore defaults the site name to Render's own RENDER_EXTERNAL_HOSTNAME.
+      # Set ERPNEXT_SITE_NAME only to override it, e.g. to answer on two hostnames.
+      #
+      # A side effect worth knowing: Frappe keys queue names as `default:<site>` and
+      # prefixes cache keys with the site, so naming the site after its hostname also
+      # stops this deployment interleaving jobs with a local stack that shares the
+      # same Upstash database under the site name `frontend`.
+
+      # Render injects PORT (default 10000) and the app must bind it; entrypoint.sh
+      # does. RENDER_EXTERNAL_URL becomes Frappe's host_name for the same
+      # know-at-deploy-time reason, so it is not pinned here either.
+
+      # ── libpq ──
+      # These are the only TLS/session channel for a Postgres backend: Frappe passes
+      # no TLS kwargs, and db_ssl_* is read by the MariaDB backend only. Set here in
+      # the same shape as docker-compose.yml so local and Render behave alike.
       - key: PGSSLMODE
         value: require
+      - key: PGCONNECT_TIMEOUT
+        value: "20"
+      # Neon scales idle compute to zero; a keepalive probe turns the resulting
+      # silent hang into a fast, named error, and on a free plan that hang would
+      # otherwise hold the only request slot.
       - key: PGKEEPALIVE
         value: "1"
+      - key: PGKEEPALIVES_IDLE
+        value: "10"
+      - key: PGKEEPALIVES_INTERVAL
+        value: "5"
+      - key: PGKEEPALIVES_COUNT
+        value: "6"
+      - key: PGTCP_USER_TIMEOUT
+        value: "30000"
 
-      # sync: false keeps these editable only in the dashboard, never overwritten by
-      # a blueprint push. Fill them in after the first deploy.
+      # sync: false marks a secret: set it in the dashboard, never overwritten or
+      # logged by a blueprint push. Fill these in after the first deploy.
+      # DB_HOST must be the Neon DIRECT endpoint - the -pooler host (port 6432) is
+      # PgBouncer in transaction mode, which breaks Frappe's post-connect SET,
+      # session-scoped pg_advisory_lock and prepared statements.
       - key: DB_HOST
         sync: false
       - key: DB_PORT
@@ -53,12 +92,20 @@ services:
         value: public
       - key: REDIS_CACHE_URL
         sync: false
+      # Optional: unset falls back to REDIS_CACHE_URL, which is correct when both
+      # live in one Upstash database.
       - key: REDIS_QUEUE_URL
         sync: false
       - key: ERPNEXT_ADMIN_PASSWORD
         sync: false
+      # Generate once, then never change it: rotating this makes stored API keys and
+      # password hashes in the database undecryptable.
       - key: ERPNEXT_ENCRYPTION_KEY
         sync: false
+
+      # Optional. Without a bucket, /files uploads are lost on the next deploy,
+      # because the free plan has no disk. entrypoint.sh only writes the object
+      # storage block if OBJECT_STORAGE_BUCKET is non-empty.
       - key: OBJECT_STORAGE_BUCKET
         sync: false
       - key: OBJECT_STORAGE_ACCESS_KEY

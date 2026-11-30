@@ -82,14 +82,17 @@ libpq rejects an empty `PGSSLMODE` and tries to open a file named `""` for
 **3. The site name is the Host header.** Frappe resolves sites by `Host`, so with
 `ERPNEXT_SITE_NAME=frontend` a request carrying `Host: localhost:8080` returns 404
 "localhost does not exist" — which looks like a routing bug and is not. Clients must
-send `Host: frontend`. `test-api.sh` does. Set the site name to the public domain if
-you would rather have plain browser access without a reverse proxy.
+send `Host: frontend`, and `test-api.sh` does. On Render this is handled for you:
+`entrypoint.sh` names the site after `RENDER_EXTERNAL_HOSTNAME` when
+`ERPNEXT_SITE_NAME` is unset, so the deployed site answers on its real domain with no
+`Host` override needed.
 
 **4. A distant database makes DELETE hit the gunicorn timeout.** `frappe.delete_doc`
 calls `get_dynamic_link_map()`, which is rebuilt per request from `tabDocField` and
-then runs a `select distinct <field> from <tab...>` for every Dynamic Link field in
-the schema — ERPNext has hundreds. Each one is a Postgres round trip plus a Redis one.
-At 163 ms + 49 ms that single request runs for minutes and gunicorn kills the worker,
+then runs a `select distinct <field> from <tab...>` for every Dynamic Link field —
+**109 of them across 89 DocTypes** in a full ERPNext schema — plus a meta load for
+each. Each hop is a Postgres round trip plus a Redis one. At 163 ms + 49 ms that one
+request measured ~9.5 minutes, and gunicorn's default 30 s kills the worker instead,
 which the client sees as `curl: (52) Empty reply from server` rather than a slow API.
 `GUNICORN_TIMEOUT` is therefore raised in the compose file and the entrypoint; the
 real cure is co-location (below), not a bigger number.
@@ -109,9 +112,30 @@ real cure is co-location (below), not a bigger number.
   contents die on the next deploy.
 - **Why no `healthCheckPath`.** Render would probe without a `Host` header, Frappe
   would answer 404, and a healthy instance would be cycled.
+- **Why no site name or `host_name` in the Blueprint.** Both depend on the public
+  hostname, which does not exist until the service is created — and it moves again if
+  the name is taken or you attach a custom domain. Render injects
+  `RENDER_EXTERNAL_HOSTNAME` and `RENDER_EXTERNAL_URL`, so `entrypoint.sh` derives the
+  site directory and Frappe's `host_name` from them. Checked against the real image:
+  with those two set it generates `sites/sample-erp.onrender.com/site_config.json`
+  with `"host_name":"https://sample-erp.onrender.com"`; with `ERPNEXT_SITE_NAME=frontend`
+  it still generates `sites/frontend`. Consequence: a deployed site answers on its own
+  domain, so `curl https://<service>.onrender.com/api/method/ping` needs no `Host`
+  override, unlike the local stack.
+- **What you still have to edit.** `repo:` and `branch:` are placeholders — push this
+  directory to a GitHub repo Render can clone (a private repo needs the GitHub app
+  installed, not a personal token). Then fill the `sync: false` secrets in the
+  dashboard: `DB_HOST` (Neon **direct** endpoint), `DB_NAME`, `DB_USER`,
+  `DB_PASSWORD`, `REDIS_CACHE_URL`, `ERPNEXT_ADMIN_PASSWORD`,
+  `ERPNEXT_ENCRYPTION_KEY`.
 - **Free-plan caveat.** Render free services sleep after ~15 minutes idle, and Neon
   scales compute to zero. The first request after a wake pays both cold starts;
   `wsgi.py` retries the connection so that request succeeds instead of returning 500.
+  Note also that this Blueprint has not been deployed — the REST proof in
+  [PROOF.md](file:///home/maniprithvi/Desktop/sample-erp/PROOF.md) ran from a local
+  container against the same Neon and Upstash endpoints. Render's own edge allows
+  responses up to ~100 minutes, so a slow delete is bounded by gunicorn, not by
+  Render.
 
 For a client-facing deployment, co-locate all three in one region and keep Redis
 there too: an ERPNext desk page issues dozens of serially-dependent queries, so

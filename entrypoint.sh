@@ -28,7 +28,10 @@ rotating it makes stored API keys and password hashes undecryptable}"
 DB_TYPE="${DB_TYPE:-postgres}"
 DB_PORT="${DB_PORT:-5432}"
 DB_SCHEMA="${DB_SCHEMA:-public}"
-SITE="${ERPNEXT_SITE_NAME:-frontend}"
+# Frappe resolves the site from the Host header, so the site name has to be the
+# hostname clients actually send. Render injects RENDER_EXTERNAL_HOSTNAME, which is
+# the only place that value is knowable before the service exists.
+SITE="${ERPNEXT_SITE_NAME:-${RENDER_EXTERNAL_HOSTNAME:-frontend}}"
 REDIS_QUEUE_URL="${REDIS_QUEUE_URL:-$REDIS_CACHE_URL}"
 REDIS_SOCKETIO_URL="${REDIS_SOCKETIO_URL:-$REDIS_QUEUE_URL}"
 
@@ -72,7 +75,7 @@ fi
 
 jq -n --argjson db "$(db_block)" \
    --arg key "$ERPNEXT_ENCRYPTION_KEY" \
-   --arg host "${ERPNEXT_HOST_NAME:-http://127.0.0.1:${PORT:-8000}}" \
+   --arg host "${ERPNEXT_HOST_NAME:-${RENDER_EXTERNAL_URL:-http://127.0.0.1:${PORT:-8000}}}" \
    --argjson obj "$object_block" \
    '$db + {encryption_key:$key, host_name:$host} + $obj' \
    > "$SITES/$SITE/site_config.json"
