@@ -1,0 +1,71 @@
+# Render Blueprint for the same stack the compose file runs.
+#
+#   Dashboard -> New -> Blueprint -> point at this repo.
+#
+# No database or Redis resource is declared here on purpose: Postgres is Neon and
+# Redis is Upstash, both external, both reached over TLS. That is also why this
+# works on the free plan even though free plans have no persistent disk - the
+# container keeps no state, entrypoint.sh rebuilds sites/ from envVars on each boot.
+#
+# region is frankfurt, the closest Render region to the Neon endpoint (eu-west-2
+# London). Render has no London region; Upstash has no London region either, so
+# Frankfurt is where all three can actually sit together.
+services:
+  - type: web
+    name: sample-erp
+    runtime: docker
+    region: frankfurt
+    plan: free
+    repo: https://github.com/CHANGE-ME/sample-erp
+    branch: main
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+
+    # Deliberately unset. Render would probe this without a `Host` header, and
+    # Frappe answers 404 for any host that is not the site name, so a health check
+    # path here would mark a healthy ERPNext as down and cycle the service.
+    # healthCheckPath: ""
+
+    envVars:
+      - key: DB_TYPE
+        value: postgres
+      - key: ERPNEXT_SITE_NAME
+        value: frontend
+      # Render injects PORT; entrypoint.sh binds gunicorn to it.
+      - key: PGSSLMODE
+        value: require
+      - key: PGKEEPALIVE
+        value: "1"
+
+      # sync: false keeps these editable only in the dashboard, never overwritten by
+      # a blueprint push. Fill them in after the first deploy.
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_SCHEMA
+        value: public
+      - key: REDIS_CACHE_URL
+        sync: false
+      - key: REDIS_QUEUE_URL
+        sync: false
+      - key: ERPNEXT_ADMIN_PASSWORD
+        sync: false
+      - key: ERPNEXT_ENCRYPTION_KEY
+        sync: false
+      - key: OBJECT_STORAGE_BUCKET
+        sync: false
+      - key: OBJECT_STORAGE_ACCESS_KEY
+        sync: false
+      - key: OBJECT_STORAGE_SECRET_KEY
+        sync: false
+      - key: OBJECT_STORAGE_ENDPOINT
+        sync: false
+      - key: OBJECT_STORAGE_REGION
+        sync: false

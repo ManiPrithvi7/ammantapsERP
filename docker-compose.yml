@@ -1,0 +1,74 @@
+# ERPNext with nothing local but the app.
+#
+# One long-running service (backend) and two opt-in one-shots (create-site,
+# migrate). No database container, no Redis container, no mounted volumes for
+# data - Postgres is Neon and Redis is Upstash, both configured through .env.
+# The container is disposable by design: entrypoint.sh regenerates sites/ from
+# the environment on every boot, so a redeploy needs no recovery step.
+#
+#   cp .env.example .env    # Neon direct endpoint + Upstash + encryption key
+#   docker compose up -d     # backend boots against the managed services
+#
+# First-time provisioning of an empty database is a separate, deliberately manual
+# step, because it is the slow part across a WAN:
+#   docker compose run --rm create-site
+# Or skip it entirely and load a schema another way (see README).
+
+x-managed: &managed
+  env_file: .env
+  # Carrier/CGNAT resolvers routinely refuse *.neon.tech and *.upstash.io while the
+  # hosts are reachable, which strands the app on a name error instead of a real
+  # refusal. Nothing here resolves an in-network alias, so this is safe.
+  dns: [1.1.1.1, 8.8.8.8]
+  environment:
+    # libpq's own env vars are the only TLS/session channel for a Postgres backend:
+    # Frappe passes no TLS kwargs, and db_ssl_* is read by the MariaDB backend only.
+    PGSSLMODE: ${PGSSLMODE:-require}
+    PGCONNECT_TIMEOUT: ${PGCONNECT_TIMEOUT:-20}
+    # bench new-site holds ONE connection open for tens of minutes while Frappe
+    # thinks between statements. Without probes a CGNAT ages the session out and
+    # the install dies with "SSL SYSCALL error: EOF detected" hundreds of doctypes
+    # in. The probes hold it open and turn a silent hang into a fast, named error.
+    PGKEEPALIVE: ${PGKEEPALIVE:-1}
+    PGKEEPALIVES_IDLE: ${PGKEEPALIVES_IDLE:-10}
+    PGKEEPALIVES_INTERVAL: ${PGKEEPALIVES_INTERVAL:-5}
+    PGKEEPALIVES_COUNT: ${PGKEEPALIVES_COUNT:-6}
+    PGTCP_USER_TIMEOUT: ${PGTCP_USER_TIMEOUT:-30000}
+    # A WAN leg to the database is the whole story here. Frappe's delete path runs
+    # one dynamic-link query per linking DocType, so at ~160 ms per round trip the
+    # request outlives gunicorn's default 30 s and the worker is killed mid-query -
+    # which reads as "curl: (52) Empty reply", not as a slow API. Raise it when the
+    # compute is far from Postgres; the real fix is co-location.
+    GUNICORN_TIMEOUT: ${GUNICORN_TIMEOUT:-300}
+
+services:
+  backend:
+    <<: *managed
+    build: .
+    image: sample-erp:local
+    command: ["serve"]
+    restart: unless-stopped
+    ports:
+      - "${ERPNEXT_PORT:-8080}:8000"
+    healthcheck:
+      # A bare TCP open, not a ping: an HTTP probe would need the site's Host
+      # header to return anything but 404, which makes it a bad liveness signal.
+      test: ["CMD-SHELL", "timeout 3 bash -c 'cat </dev/null >/dev/tcp/127.0.0.1/8000'"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  create-site:
+    <<: *managed
+    image: sample-erp:local
+    command: ["create-site"]
+    restart: "no"
+    profiles: ["tools"]
+
+  migrate:
+    <<: *managed
+    image: sample-erp:local
+    command: ["migrate"]
+    restart: "no"
+    profiles: ["tools"]

@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+*.local
+certs/*.pem
+certs/*.key
+__pycache__/
+*.pyc
