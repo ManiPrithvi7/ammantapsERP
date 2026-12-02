@@ -11,6 +11,7 @@
 #   serve        (default) generate config, then run gunicorn on $PORT
 #   create-site  generate config, then `bench new-site` into the managed database
 #   migrate      bench migrate against the existing site
+#   set-api-key  write ERPNEXT_API_KEY / ERPNEXT_API_SECRET onto the service user
 #   bash / <cmd> drop to a shell, or run any command with the config in place
 set -euo pipefail
 
@@ -28,6 +29,21 @@ rotating it makes stored API keys and password hashes undecryptable}"
 DB_TYPE="${DB_TYPE:-postgres}"
 DB_PORT="${DB_PORT:-5432}"
 DB_SCHEMA="${DB_SCHEMA:-public}"
+
+# frappe.utils.password.encrypt does Fernet(encode(site_config.encryption_key)), and
+# encode() is str->bytes, not base64 - so the value must already BE a Fernet key: 32
+# bytes, url-safe base64, always 44 chars ending in one '='. A key with the padding
+# stripped (43 or fewer) boots the whole stack happily and then fails at the first
+# write that encrypts anything - API key generation, a password change, any Password
+# field on any DocType - as `ValidationError: Encryption key is in invalid format!`.
+# Checked here because that failure is otherwise invisible until someone is hurt.
+if [ "${#ERPNEXT_ENCRYPTION_KEY}" -ne 44 ] || [ "${ERPNEXT_ENCRYPTION_KEY: -1}" != "=" ]; then
+  echo "ERPNEXT_ENCRYPTION_KEY is not a Fernet key (got ${#ERPNEXT_ENCRYPTION_KEY} chars)." >&2
+  echo "It must be 32 bytes of url-safe base64 = 44 characters ending in '='." >&2
+  echo "Generate one with:  openssl rand -base64 32 | tr '+/' '-_'   (keep the trailing '=')" >&2
+  exit 1
+fi
+
 # Frappe resolves the site from the Host header, so the site name has to be the
 # hostname clients actually send. Render injects RENDER_EXTERNAL_HOSTNAME, which is
 # the only place that value is knowable before the service exists.
@@ -120,6 +136,31 @@ case "$MODE" in
   migrate)
     cd "$BENCH"
     exec bench --site "$SITE" migrate
+    ;;
+
+  # Makes the ERPNEXT_API_KEY / ERPNEXT_API_SECRET pair the service account's keys, so
+  # one pair in .env works from every stack reading this database. api_secret is a
+  # Password field: auth.py compares against the __Auth row, not the tabUser column, and
+  # that row is Fernet-encrypted with encryption_key from site_config. So a request only
+  # authenticates when the server's encryption_key decrypts __Auth back to the secret the
+  # caller sent - which is why a wrong or non-Fernet ERPNEXT_ENCRYPTION_KEY reads as a 401
+  # AuthenticationError while password login keeps working (hashing, not decrypting).
+  # Idempotent; safe to re-run after any key rotation.
+  set-api-key)
+    : "${ERPNEXT_API_KEY:?ERPNEXT_API_KEY is required}"
+    : "${ERPNEXT_API_SECRET:?ERPNEXT_API_SECRET is required}"
+    API_USER="${ERPNEXT_API_USER:-Administrator}"
+    cd "$BENCH"
+    # jq builds the argv: bench execute eval()s --args, so an unescaped quote in a
+    # secret would otherwise be code.
+    bench --site "$SITE" execute frappe.db.set_value \
+      --args "$(jq -cn --arg u "$API_USER" --arg k "$ERPNEXT_API_KEY" \
+                '["User", $u, "api_key", $k]')"
+    bench --site "$SITE" execute frappe.utils.password.set_encrypted_password \
+      --args "$(jq -cn --arg u "$API_USER" --arg s "$ERPNEXT_API_SECRET" \
+                '["User", $u, $s, "api_secret"]')"
+    bench --site "$SITE" clear-cache
+    echo "api_key set on $API_USER, api_secret encrypted under the current encryption_key"
     ;;
 
   bash|sh)

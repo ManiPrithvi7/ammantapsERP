@@ -72,3 +72,10 @@ services:
     command: ["migrate"]
     restart: "no"
     profiles: ["tools"]
+
+  set-api-key:
+    <<: *managed
+    image: sample-erp:local
+    command: ["set-api-key"]
+    restart: "no"
+    profiles: ["tools"]
