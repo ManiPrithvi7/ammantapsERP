@@ -63,4 +63,40 @@ psycopg2.connect = _connect_with_wake_retry
 
 from frappe.app import application_with_statics
 
+import frappe
+from frappe.sessions import Session
+
+# API-key requests carry no sid cookie, so Session.sid resolves to "Guest" even
+# though the caller is authenticated. Frappe's 600s last_active throttle compares
+# against a cached last_updated that is only ever present for real sessions, so the
+# guard never suppresses the write and every request updates its tabUser row.
+# Under the Postgres backend's REPEATABLE READ those concurrent same-row updates
+# raise SerializationFailure (40001), which is_deadlocked (pgcode 40P01 only) never
+# maps to QueryDeadlockError - so upstream's savepoint cannot catch it and the
+# request dies in the after-response hook instead. Cookie sessions always have a
+# non-Guest sid, so desk traffic and force=True callers keep writing.
+_orig_session_update = Session.update
+_session_skips = 0
+
+
+def _session_update(self, force=False):
+    global _session_skips
+    if not force and self.sid == "Guest":
+        _session_skips += 1
+        if _session_skips % 500 == 1:
+            try:
+                frappe.logger().warning(
+                    "session metadata write skipped (%d total)", _session_skips
+                )
+            except Exception:
+                pass  # a diagnostic must not fail where the write just succeeded
+        return False
+    return _orig_session_update(self, force=force)
+
+
+Session.update = _session_update
+# Same failure mode this file already warns about for psycopg: a patch that binds
+# nothing looks identical to one that works, until the logs say otherwise.
+assert Session.update is _session_update, "Session.update patch not applied"
+
 application = application_with_statics()
