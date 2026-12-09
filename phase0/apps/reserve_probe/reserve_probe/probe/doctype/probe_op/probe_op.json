@@ -1,0 +1,103 @@
+{
+ "actions": [],
+ "autoname": "field:operation_key",
+ "creation": "2026-12-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "operation_key",
+  "company",
+  "actor",
+  "column_break_1",
+  "release_code",
+  "request_hash",
+  "state",
+  "revision",
+  "result"
+ ],
+ "fields": [
+  {
+   "fieldname": "operation_key",
+   "fieldtype": "Data",
+   "label": "Operation Key",
+   "length": 140,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "actor",
+   "fieldtype": "Data",
+   "label": "Actor"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "release_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Release Code",
+   "length": 140
+  },
+  {
+   "fieldname": "request_hash",
+   "fieldtype": "Data",
+   "label": "Request Hash",
+   "length": 64
+  },
+  {
+   "default": "Committed",
+   "fieldname": "state",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "State",
+   "options": "Committed\nFailed",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "revision",
+   "fieldtype": "Int",
+   "label": "Revision"
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Long Text",
+   "label": "Result"
+  }
+ ],
+ "index": [
+  [
+   "company",
+   "release_code"
+  ]
+ ],
+ "module": "Probe",
+ "name": "Probe Op",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

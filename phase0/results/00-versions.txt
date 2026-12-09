@@ -1,0 +1,12 @@
+captured_utc: 2026-12-09T08:03:44Z
+--- host ---
+Linux statsnapp 7.0.0-38-generic #38~24.04.4-Ubuntu SMP PREEMPT_DYNAMIC Mon Sep 14 16:37:11 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+docker: Docker version 29.8.2, build 7fc2dff
+--- upstream base image digest ---
+sha256:c4c18c8126da2a6058b76c9be4b79953b995ed5ce204724e55cd2d13317eefed
+frappe/erpnext@sha256:c4c18c8126da2a6058b76c9be4b79953b995ed5ce204724e55cd2d13317eefed
+--- derived harness image ---
+sha256:65dfa51f316d506c24927ec4b45d7c25a8259702c54113dd85eb2007400dc614
+--- db/cache images ---
+postgres:16-alpine postgres@sha256:a5074487380d4e686036ce61ed6f2d363939ae9a0c40123d1a9e3bb3a5f344b4
+redis:7-alpine redis@sha256:8b81dd37ff027bec4e516d41acfbe9fe2460070dc6d4a4570a2ac5b9d59df065

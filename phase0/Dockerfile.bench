@@ -1,0 +1,13 @@
+# Phase 0 feasibility harness only. Throwaway image, never a release artifact.
+#
+# The handoff (docs/FRAPPE-RESERVE-GOVERNANCE-HANDOFF.md s1) says "a local image tag is
+# not runtime-version evidence", so the identity recorded in phase0/results/ is this
+# build's config digest plus the upstream RepoDigest it derives from - not a tag name.
+FROM frappe/erpnext:v16.9.1
+
+COPY --chown=1000:1000 apps/reserve_probe /home/frappe/frappe-bench/apps/reserve_probe
+
+# Editable so the bind-mounted source is live and code edits need no rebuild. The
+# venv has no setuptools, so this relies on pip build isolation reaching PyPI.
+RUN /home/frappe/frappe-bench/env/bin/pip install --no-deps -e \
+      /home/frappe/frappe-bench/apps/reserve_probe

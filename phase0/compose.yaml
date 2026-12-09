@@ -1,0 +1,86 @@
+# Phase 0 feasibility harness for the Frappe Reserve Governance handoff.
+#
+# Local, isolated, disposable. Provisions its own Postgres on a named volume so it
+# shares nothing with the Neon/Upstash stack in the parent directory, and every
+# container and volume is prefixed rgp so it cannot collide with the erpnext-*
+# stack already running on :8080. Nothing here is a deployment artifact.
+name: rgp
+
+x-bench: &bench
+  build:
+    context: .
+    dockerfile: Dockerfile.bench
+  image: rgp-bench:local
+  depends_on:
+    pg:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  volumes:
+    - rgp_sites:/home/frappe/frappe-bench/sites
+    - ./apps/reserve_probe:/home/frappe/frappe-bench/apps/reserve_probe
+
+services:
+  pg:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: frappe
+      POSTGRES_PASSWORD: probe-only-local
+      POSTGRES_DB: frappe
+    volumes:
+      - rgp_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U frappe -d frappe"]
+      interval: 5s
+      timeout: 3s
+      retries: 25
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 25
+
+  # Provisioning host. bench new-site / install-app / execute all run here.
+  bench:
+    <<: *bench
+    command: ["sleep", "infinity"]
+
+  # Probe 2 needs a genuinely multiprocess web tier, so gunicorn runs 2 workers.
+  backend:
+    <<: *bench
+    command:
+      - /home/frappe/frappe-bench/env/bin/gunicorn
+      - --chdir=/home/frappe/frappe-bench/sites
+      - --bind=0.0.0.0:8000
+      - --worker-class=gthread
+      - --workers=2
+      - --threads=4
+      - --timeout=300
+      - --access-logfile=-
+      - frappe.app:application
+    ports:
+      - "127.0.0.1:8091:8000"
+
+  # Probe 4 must exercise the real enqueueing process, not a mocked timer.
+  scheduler:
+    <<: *bench
+    command: ["bench", "--site", "probe.localhost", "schedule"]
+
+  worker_default:
+    <<: *bench
+    command: ["bench", "--site", "probe.localhost", "worker", "--queue", "default"]
+
+  worker_short:
+    <<: *bench
+    command: ["bench", "--site", "probe.localhost", "worker", "--queue", "short"]
+
+  worker_long:
+    <<: *bench
+    command: ["bench", "--site", "probe.localhost", "worker", "--queue", "long"]
+
+volumes:
+  rgp_pgdata:
+  rgp_sites:

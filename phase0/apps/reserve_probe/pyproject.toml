@@ -1,0 +1,12 @@
+[project]
+name = "reserve-probe"
+version = "0.0.1"
+description = "Throwaway Phase 0 feasibility probe for Frappe Reserve Governance"
+requires-python = ">=3.10"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["reserve_probe*"]

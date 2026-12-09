@@ -1,0 +1,118 @@
+{
+ "actions": [],
+ "autoname": "field:code",
+ "creation": "2026-12-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "code",
+  "company",
+  "supplier",
+  "item_code",
+  "baseline_kg",
+  "available_warehouse",
+  "held_warehouse",
+  "committed_warehouse",
+  "column_break_1",
+  "last_allocated_at",
+  "disabled"
+ ],
+ "fields": [
+  {
+   "fieldname": "code",
+   "fieldtype": "Data",
+   "label": "Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Vendor (Supplier)",
+   "options": "Supplier",
+   "reqd": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "baseline_kg",
+   "fieldtype": "Float",
+   "label": "Baseline Kg",
+   "precision": "6",
+   "reqd": 1
+  },
+  {
+   "fieldname": "available_warehouse",
+   "fieldtype": "Link",
+   "label": "Available Warehouse",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "held_warehouse",
+   "fieldtype": "Link",
+   "label": "Held Warehouse",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "committed_warehouse",
+   "fieldtype": "Link",
+   "label": "Committed Warehouse",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_allocated_at",
+   "fieldtype": "Datetime",
+   "label": "Last Allocated At"
+  },
+  {
+   "default": "0",
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled"
+  }
+ ],
+ "index": [["company", "item_code", "supplier"]],
+ "module": "Probe",
+ "name": "Probe Pool",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

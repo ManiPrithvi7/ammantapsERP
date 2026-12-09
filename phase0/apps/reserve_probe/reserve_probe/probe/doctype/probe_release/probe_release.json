@@ -1,0 +1,123 @@
+{
+ "actions": [],
+ "autoname": "field:code",
+ "creation": "2026-12-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "code",
+  "company",
+  "item_code",
+  "qty_kg",
+  "column_break_1",
+  "state",
+  "pool",
+  "cohort_key",
+  "deadline",
+  "revision",
+  "reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "code",
+   "fieldtype": "Data",
+   "label": "Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "qty_kg",
+   "fieldtype": "Float",
+   "label": "Qty Kg",
+   "precision": "6",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Waiting",
+   "fieldname": "state",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "State",
+   "options": "Waiting\nPending Approval\nHeld\nCommitted\nExternal Purchase\nExpired",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pool",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Pool",
+   "options": "Probe Pool"
+  },
+  {
+   "fieldname": "cohort_key",
+   "fieldtype": "Data",
+   "label": "Cohort Key"
+  },
+  {
+   "fieldname": "deadline",
+   "fieldtype": "Datetime",
+   "label": "Deadline"
+  },
+  {
+   "default": "0",
+   "fieldname": "revision",
+   "fieldtype": "Int",
+   "label": "Revision"
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Text",
+   "label": "Reason"
+  }
+ ],
+ "index": [
+  [
+   "company",
+   "state"
+  ],
+  [
+   "cohort_key",
+   "state"
+  ]
+ ],
+ "module": "Probe",
+ "name": "Probe Release",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "track_changes": 1
+}
