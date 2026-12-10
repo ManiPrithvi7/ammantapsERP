@@ -1,0 +1,33 @@
+
+=== A. A5/B4 shortage on a 9 kg cohort: nothing may be acquired ===
+  (200, '{"message":{"name":"R8","revision":0}}')
+  [after fixture] Probe Supplier A Available=5 | Probe Supplier B Available=4
+  hold -> http=500 reserve_probe.probe.engine.ProbeError: shortage for PROBE-STOCK: cohort acquired nothing
+  release rows: [{'name': 'R8', 'state': 'Waiting', 'pool': None, 'deadline': None, 'revision': 0}]
+  sle 258->258  ops 0->0  pools_with_fairness 0->0
+  [after attempt] Probe Supplier A Available=5 | Probe Supplier B Available=4
+
+=== B. replenish, then two concurrent retries must acquire exactly once ===
+  (200, '{"message":{"name":"R8","revision":0}}')
+  OP-P8-2: http=500 deadline=None exc=
+  OP-P8-3: http=200 deadline=2026-12-10 21:39:46.311968 exc=
+  release rows: [{'name': 'R8', 'state': 'Pending Approval', 'pool': 'A', 'deadline': datetime.datetime(2026, 12, 10, 21, 39, 46, 311968), 'revision': 1}]
+  sle delta=2 ops=1 fairness_writes=1
+  [after race] Probe Supplier A Available=1 | Probe Supplier A Held=9 | Probe Supplier B Available=4
+
+=== C. inject failure on the later SKU of a two-SKU cohort ===
+  (200, '{"message":{"name":"R8","revision":0}}')
+  (200, '{"message":{"name":"R9","revision":0}}')
+  hold -> http=500 reserve_probe.probe.engine.ProbeError: shortage for PROBE-STOCK: cohort acquired nothing
+  release rows: [{'name': 'R9', 'state': 'Waiting', 'pool': None, 'deadline': None, 'revision': 0}, {'name': 'R8', 'state': 'Waiting', 'pool': None, 'deadline': None, 'revision': 0}]
+  sle 270->270  ops 0->0  fairness 0->0
+  [after attempt] Probe Supplier A Available=10 | Probe Supplier B Available=4
+
+=== D. failure raised AFTER the first movement exists ===
+  (200, '{"message":{"name":"R8","revision":0}}')
+  (200, '{"message":{"name":"R9","revision":0}}')
+  [after fixture] Probe Supplier A Available=10 | Probe Supplier B Available=4
+  hold -> http=500 reserve_probe.probe.engine.ProbeError: R9 quantity changed under lock
+  release rows: [{'name': 'R9', 'state': 'Waiting', 'pool': None, 'deadline': None, 'revision': 0}, {'name': 'R8', 'state': 'Waiting', 'pool': None, 'deadline': None, 'revision': 0}]
+  sle 274->274  ops 0->0  fairness 0->0
+  [after attempt] Probe Supplier A Available=10 | Probe Supplier B Available=4

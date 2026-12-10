@@ -1,0 +1,18 @@
+/home/frappe/frappe-bench/apps/erpnext/erpnext/controllers/stock_controller.py:1568: V16ERPNextDeprecationWarning: This codepath was marked (DATE: unknown) deprecated for removal (from v16 onwards); note:
+ No instructions.
+
+  deprecation_warning("unknown", "v16", "No instructions.")
+/home/frappe/frappe-bench/apps/frappe/frappe/query_builder/utils.py:77: UserWarning: ORDER BY fields have been ignored because PostgreSQL requires them to appear in the SELECT list when using DISTINCT or GROUP BY.
+  return Engine().get_query(*args, **kwargs)
+/home/frappe/frappe-bench/apps/erpnext/erpnext/controllers/stock_controller.py:1568: V16ERPNextDeprecationWarning: This codepath was marked (DATE: unknown) deprecated for removal (from v16 onwards); note:
+ No instructions.
+
+  deprecation_warning("unknown", "v16", "No instructions.")
+/home/frappe/frappe-bench/apps/frappe/frappe/query_builder/utils.py:77: UserWarning: ORDER BY fields have been ignored because PostgreSQL requires them to appear in the SELECT list when using DISTINCT or GROUP BY.
+  return Engine().get_query(*args, **kwargs)
+/home/frappe/frappe-bench/apps/erpnext/erpnext/controllers/stock_controller.py:1568: V16ERPNextDeprecationWarning: This codepath was marked (DATE: unknown) deprecated for removal (from v16 onwards); note:
+ No instructions.
+
+  deprecation_warning("unknown", "v16", "No instructions.")
+/home/frappe/frappe-bench/apps/frappe/frappe/query_builder/utils.py:77: UserWarning: ORDER BY fields have been ignored because PostgreSQL requires them to appear in the SELECT list when using DISTINCT or GROUP BY.
+  return Engine().get_query(*args, **kwargs)

@@ -1,0 +1,13 @@
+
+=== B. same expiry with a default-queue backlog ===
+  hold E2 -> http=200 {'status': 'ok', 'cohort_key': 'PC4-E2', 'allocation_time': '2026-12-10 17:40:01.723543', 'deadline': '2026-12
+  enqueued 10 x pg_sleep(6) jobs; queue depth now 12
+  E2 deadline set to 2026-12-10 17:39:59.862285 (naive site clock)
+  depth trace (2s samples): [12, 9, 9, 9, 8, 8, 8, 7, 7, 7, 6, 6, 6, 5, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2, 1, 1, 1, 0, 13, 13, 9]
+  due -> released = 64.03s
+  backlog: 10 load jobs, first started 2026-12-10 12:10:02.102354+00:00, last ended 2026-12-10 12:11:02.543838+00:00 -> 60.7s wall, mean enqueue->start 27.4s, mean payload 6.0s (pg_sleep(6))
+  observed Expired at 2026-12-10T12:11:03.892+00:00 -> wait after backdate 62.0s
+  [load] status=JobStatus.FINISHED origin=home-frappe-frappe-bench:default enqueued=2026-12-10 12:10:58.322957+00:00 started=2026-12-10 12:11:02.552904+00:00 ended=2026-12-10 12:11:03.096488+00:00
+  [load] enqueue->start = 4.23s   [load] start->end = 0.54s
+  release row: {'name': 'E2', 'state': 'Expired', 'pool': 'A', 'deadline': None, 'revision': 2}  sle 292->294  notifications=1
+  [after load expiry] Probe Supplier A Available=10 | Probe Supplier A Held=0 | Probe Supplier B Available=7

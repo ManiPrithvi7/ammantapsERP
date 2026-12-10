@@ -1,9 +1,82 @@
+# syntax=docker/dockerfile:1
 # Phase 0 feasibility harness only. Throwaway image, never a release artifact.
 #
 # The handoff (docs/FRAPPE-RESERVE-GOVERNANCE-HANDOFF.md s1) says "a local image tag is
 # not runtime-version evidence", so the identity recorded in phase0/results/ is this
 # build's config digest plus the upstream RepoDigest it derives from - not a tag name.
-FROM frappe/erpnext:v16.9.1
+#
+# ---------------------------------------------------------------------------
+# BASE IMAGE PIN - tag AND digest
+# ---------------------------------------------------------------------------
+# `frappe/erpnext:v16.63.0` is ERPNext 16.63.0 + Frappe 16.65.0.
+#
+# The tag alone is NOT a pin: these tags are RE-PUBLISHED. Measured on 2026-12-10,
+# `frappe/erpnext:v16.62.0` had been re-published 19 hours earlier with its Frappe
+# moved 16.63.1 -> 16.65.0 while its ERPNext stayed at 16.62.0 - a version skew inside
+# a tag that claims to be a matched release. The digest is pinned explicitly and the
+# tag is kept next to it so the human-readable version stays visible.
+#
+#   docker pull frappe/erpnext:v16.63.0
+#   Digest: sha256:95a1e2d942905bfa87929cbec7559e50e76a99a8ad5b771e92f1dbd4c499c481
+#
+# The previous harness base was `frappe/erpnext:v16.9.1` (Frappe 16.11.0 /
+# ERPNext 16.9.1). It was raised because:
+#
+#   * ERPNext v16 targets MariaDB and contains five constructs that are invalid on
+#     PostgreSQL 16 (the E-03 blocker). On v16.9.1 the harness had to run with
+#     `enable_perpetual_inventory = 0`, because no GL row could ever be written - and
+#     s7.1 forbids presenting absent GL rows as proof of a GL rollback.
+#   * `india_compliance` 16.12.0 calls
+#     `erpnext.controllers.taxes_and_totals.get_round_off_applicable_accounts(
+#     company, account_list, doc)` with three arguments, and the `doc` parameter only
+#     exists from ERPNext v16.24.0.
+#
+# The portability patch below is the SAME script, byte for byte, that the production
+# image uses:
+#
+#   sha256 3a0e0edd8783162710b348f29764f27a49d17b30adb5e62b8a46737534b869bf
+#   patches/postgres-portability/apply_patches.py
+#
+# It is an exact-match patch with explicit expected counts: if upstream source moves,
+# the BUILD FAILS. It cannot silently stop applying.
+#
+# `india_compliance` is installed here for the same reason it is installed in the
+# production image: the patch script patches it too (blocker E), so the harness has to
+# carry the same app source the production image carries. It is NOT used by the
+# reserve probes.
+ARG ERPNEXT_IMAGE=frappe/erpnext:v16.63.0@sha256:95a1e2d942905bfa87929cbec7559e50e76a99a8ad5b771e92f1dbd4c499c481
+FROM ${ERPNEXT_IMAGE}
+
+USER frappe
+WORKDIR /home/frappe/frappe-bench
+
+RUN bench get-app https://github.com/resilient-tech/india-compliance --branch version-16
+RUN bench build --app india_compliance
+
+COPY patches/postgres-portability/apply_patches.py /tmp/apply_patches.py
+RUN python3 /tmp/apply_patches.py /home/frappe/frappe-bench
+
+# Race-safe replacement for the upstream Frappe image entrypoint. The upstream
+# entrypoint does `rm -rf "$ASSETS_PATH"; ln -s "$BAKED_PATH" "$ASSETS_PATH"`,
+# which is unsafe when several containers share the `sites` volume and start at
+# the same time - which is exactly what `docker compose up -d` does here
+# (backend + scheduler + 3 workers all run it against one shared volume).
+# `ln -s` treats an existing symlink-to-directory as a directory and writes
+# LINK/basename(TARGET) instead of replacing the link, so concurrent starts
+# either fail ("File exists", and `set -e` kills the container) or leave a
+# self-referential symlink that turns the NEXT concurrent start into that
+# failure. Measured here: worker_default died on start with exit code 1 and
+# the `default` queue silently stopped draining, stalling the reserve expiry
+# SLA.
+#
+# The replacement builds the link under a private temporary name and moves it
+# into place with rename(2), which replaces an existing symlink atomically and
+# never dereferences it.
+#
+# This file is byte-identical to the one in the production image
+# (infra/headless-erpnext/entrypoint.sh) so the harness and the deployment
+# behave identically.
+COPY --chown=frappe:frappe --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
 
 COPY --chown=1000:1000 apps/reserve_probe /home/frappe/frappe-bench/apps/reserve_probe
 

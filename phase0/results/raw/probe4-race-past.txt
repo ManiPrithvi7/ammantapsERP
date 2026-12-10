@@ -1,0 +1,9 @@
+
+=== D. approval vs real expiry race (fires approve the moment the job is enqueued) ===
+  hold E4 -> http=200 {'status': 'ok', 'cohort_key': 'PC4-E4', 'allocation_time': '2026-12-10 17:46:38.679354', 'deadline': '2026-12
+  E4 deadline set to 2026-12-10 17:46:38.802316 (naive site clock)
+  waiting for the scheduler to enqueue scheduled_job||1bdvf129bq ...
+  approve fired at 2026-12-10T12:16:38.809+00:00 -> http=500 reserve_probe.probe.engine.ProbeError: E4 is past its deadline
+  release row: [{'name': 'E4', 'state': 'Pending Approval', 'pool': 'A', 'deadline': datetime.datetime(2026, 12, 10, 17, 46, 38, 802316), 'revision': 1}]
+  hold=1 expire=0 approve=0 notices=0
+  [after race] Probe Supplier A Available=4 | Probe Supplier A Held=6 | Probe Supplier B Available=7

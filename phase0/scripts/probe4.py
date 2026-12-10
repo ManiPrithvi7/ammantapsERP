@@ -26,6 +26,7 @@ from reserve_probe.fixtures import provision
 
 BASE = "http://backend:8000/api/method/reserve_probe.probe.api"
 TOKEN = open("/tmp/probe_api_token").read().strip()
+SECRET = open("/tmp/probe_api_secret").read().strip()
 METHOD = "reserve_probe.probe.engine.expire_due"
 
 
@@ -35,7 +36,7 @@ def http(method, body):
 		data=json.dumps(body).encode(),
 		headers={
 			"Host": "probe.localhost",
-			"Authorization": f"token {TOKEN}",
+			"Authorization": f"token {TOKEN}:{SECRET}",
 			"Content-Type": "application/json",
 		},
 		method="POST",
@@ -146,13 +147,33 @@ def notices(code):
 
 
 def reset(balances, seeds):
+	"""Clean fixture: no ops, no releases, no stock movements, no notices.
+
+	The expiry phases count Stock Entry movements by remark, so a movement left
+	behind by an earlier phase would be counted as if it belonged to this one.
+	Cancelling the fixture Stock Entries also exercises the Stock Entry cancel
+	path (Stock Ledger repost), which is where the blocker-F
+	`get_items_to_be_repost()` GroupingError used to kill the run.
+	"""
 	for dt in ("Probe Release", "Probe Op"):
 		for n in frappe.get_all(dt, pluck="name"):
 			frappe.delete_doc(dt, n, force=True, ignore_permissions=True)
+	for n in frappe.get_all("Stock Entry", filters={"company": "Probe Co", "docstatus": ["!=", 2]}, pluck="name"):
+		entry = frappe.get_doc("Stock Entry", n)
+		if entry.docstatus == 1:
+			entry.cancel()
+		frappe.delete_doc("Stock Entry", n, force=True, ignore_permissions=True)
 	for n in frappe.get_all("Probe Pool", pluck="name"):
 		frappe.db.set_value("Probe Pool", n, "last_allocated_at", None)
 	frappe.db.delete("Notification Log", {"document_type": "Probe Release"})
 	frappe.db.commit()
+	provision.make_pools(
+		[
+			{"code": "A", "supplier": "Probe Supplier A", "baseline_kg": 10},
+			{"code": "B", "supplier": "Probe Supplier B", "baseline_kg": 10},
+			{"code": "C", "supplier": "Probe Supplier C", "baseline_kg": 10},
+		]
+	)
 	provision.set_balances(balances)
 	for code, qty in seeds:
 		http("seed_release", {
@@ -243,6 +264,8 @@ def load():
 	print("\n=== B. same expiry with a default-queue backlog ===")
 	reset({"A": 10, "B": 7, "C": 0}, [("E2", 6)])
 	hold("E2", 6, "OP-E2")
+	# Captured after the hold, so the delta below is the expiry movement alone.
+	before = frappe.db.count("Stock Ledger Entry")
 	q = get_queue("default")
 	since = datetime.now(timezone.utc)
 	for i in range(10):
@@ -281,7 +304,7 @@ def load():
 		)
 	print(f"  observed Expired at {seen.isoformat(timespec='milliseconds')} -> wait after backdate {(seen - t0).total_seconds():.1f}s")
 	job_info("load")
-	print(f"  release row: {row}  sle {sle0}->{frappe.db.count('Stock Ledger Entry')}  notifications={notices('E2')}")
+	print(f"  release row: {row}  sle {before}->{sle0}  notifications={notices('E2')}")
 	stock("after load expiry")
 
 

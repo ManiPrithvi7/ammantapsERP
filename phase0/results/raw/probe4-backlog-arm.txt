@@ -1,0 +1,5 @@
+
+=== C. outage recovery: overdue release must not expire; after restart exactly once ===
+  hold E3 -> http=200 {'status': 'ok', 'cohort_key': 'PC4-E3', 'allocation_time': '2026-12-10 17:41:05.428454', 'deadline': '2026-12
+  E3 deadline set to 2026-12-10 17:41:05.563406 (naive site clock)
+  E3 armed and overdue; driver may now stop the worker/scheduler container

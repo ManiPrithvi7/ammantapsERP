@@ -1,0 +1,6659 @@
+{
+ "probe": "probe1_two_leg_atomicity",
+ "steps": [
+  {
+   "step": "seed_release",
+   "http": 200
+  },
+  {
+   "step": "before_hold",
+   "snapshot": {
+    "stock_entries": 2,
+    "stock_entry_names": [
+     "MAT-STE-00001",
+     "MAT-STE-00002"
+    ],
+    "sle_rows": 184,
+    "gl_rows": 264,
+    "gl_debit": "98900.000000000",
+    "gl_credit": "98900.000000000",
+    "ops": [],
+    "release": [
+     {
+      "name": "R1",
+      "state": "Waiting",
+      "pool": "",
+      "revision": "0",
+      "deadline": ""
+     }
+    ],
+    "warehouse_kg": [
+     {
+      "warehouse": "Probe Supplier A Available - PRB",
+      "item": "PROBE-STOCK",
+      "kg": "10.000000"
+     },
+     {
+      "warehouse": "Probe Supplier B Available - PRB",
+      "item": "PROBE-STOCK",
+      "kg": "7.000000"
+     }
+    ],
+    "gl_by_voucher": [
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Committed - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Committed - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "500.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "500.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "500.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "500.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "900.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "900.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "900.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "900.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Committed - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Committed - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     }
+    ]
+   }
+  },
+  {
+   "step": "hold",
+   "http": 200,
+   "body": "{\"message\":{\"status\":\"ok\",\"cohort_key\":\"P1\",\"allocation_time\":\"2026-12-10 17:39:37.487314\",\"deadline\":\"2026-12-10 21:39:37.487314\",\"native_refs\":[{\"doctype\":\"Stock Entry\",\"name\":\"MAT-STE-00003\"}],\"revision\":1}}"
+  },
+  {
+   "step": "after_hold",
+   "snapshot": {
+    "stock_entries": 3,
+    "stock_entry_names": [
+     "MAT-STE-00001",
+     "MAT-STE-00002",
+     "MAT-STE-00003"
+    ],
+    "sle_rows": 186,
+    "gl_rows": 266,
+    "gl_debit": "99600.000000000",
+    "gl_credit": "99600.000000000",
+    "ops": [
+     "OP-P1-1"
+    ],
+    "release": [
+     {
+      "name": "R1",
+      "state": "Pending Approval",
+      "pool": "A",
+      "revision": "1",
+      "deadline": "2026-12-10 21:39:37.487314"
+     }
+    ],
+    "warehouse_kg": [
+     {
+      "warehouse": "Probe Supplier A Available - PRB",
+      "item": "PROBE-STOCK",
+      "kg": "3.000000"
+     },
+     {
+      "warehouse": "Probe Supplier A Held - PRB",
+      "item": "PROBE-STOCK",
+      "kg": "7.000000"
+     },
+     {
+      "warehouse": "Probe Supplier B Available - PRB",
+      "item": "PROBE-STOCK",
+      "kg": "7.000000"
+     }
+    ],
+    "gl_by_voucher": [
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Committed - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Committed - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "500.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "500.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "500.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "500.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "900.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "900.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "900.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "900.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Committed - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Committed - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     }
+    ]
+   }
+  },
+  {
+   "step": "execute_injected_failure",
+   "http": 500,
+   "body": "{\"exception\":\"RuntimeError: injected post-submit failure\",\"exc_type\":\"RuntimeError\",\"_exc_source\":\"reserve_probe (app)\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"apps/frappe/frappe/app.py\\\\\\\", line 134, in application\\\\n    response = frappe.api.handle(request)\\\\n  File \\\\\\\"apps/frappe/frappe/api/__init__.py\\\\\\\", line 63, in handle\\\\n    data = endpoint(**arguments)\\\\n  File \\\\\\\"apps/frappe/frappe/api/v1.py\\\\\\\", line 39, in handle_rpc_call\\\\n    return frappe.handler.handle()\\\\n           ~~~~~~~~~~~~~~~~~~~~~^^\\\\n  File \\\\\\\"apps/frappe/frappe/handler.py\\\\\\\", line 56, in handle"
+  },
+  {
+   "step": "after_injected_failure",
+   "snapshot": {
+    "stock_entries": 3,
+    "stock_entry_names": [
+     "MAT-STE-00001",
+     "MAT-STE-00002",
+     "MAT-STE-00003"
+    ],
+    "sle_rows": 186,
+    "gl_rows": 266,
+    "gl_debit": "99600.000000000",
+    "gl_credit": "99600.000000000",
+    "ops": [
+     "OP-P1-1"
+    ],
+    "release": [
+     {
+      "name": "R1",
+      "state": "Pending Approval",
+      "pool": "A",
+      "revision": "1",
+      "deadline": "2026-12-10 21:39:37.487314"
+     }
+    ],
+    "warehouse_kg": [
+     {
+      "warehouse": "Probe Supplier A Available - PRB",
+      "item": "PROBE-STOCK",
+      "kg": "3.000000"
+     },
+     {
+      "warehouse": "Probe Supplier A Held - PRB",
+      "item": "PROBE-STOCK",
+      "kg": "7.000000"
+     },
+     {
+      "warehouse": "Probe Supplier B Available - PRB",
+      "item": "PROBE-STOCK",
+      "kg": "7.000000"
+     }
+    ],
+    "gl_by_voucher": [
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Committed - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Committed - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "500.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "500.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "500.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "500.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "900.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "900.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "900.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "900.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Committed - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Committed - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     }
+    ]
+   }
+  },
+  {
+   "step": "execute_success",
+   "http": 200,
+   "body": "{\"message\":{\"status\":\"ok\",\"state\":\"Committed\",\"revision\":2,\"supplier\":\"Probe Supplier B\",\"native_refs\":[{\"doctype\":\"Stock Entry\",\"name\":\"MAT-STE-00004\"}]}}"
+  },
+  {
+   "step": "after_success",
+   "snapshot": {
+    "stock_entries": 4,
+    "stock_entry_names": [
+     "MAT-STE-00001",
+     "MAT-STE-00002",
+     "MAT-STE-00003",
+     "MAT-STE-00004"
+    ],
+    "sle_rows": 190,
+    "gl_rows": 270,
+    "gl_debit": "101000.000000000",
+    "gl_credit": "101000.000000000",
+    "ops": [
+     "OP-P1-1",
+     "MARKER-R1-2",
+     "OP-P1-3"
+    ],
+    "release": [
+     {
+      "name": "R1",
+      "state": "Committed",
+      "pool": "B",
+      "revision": "2",
+      "deadline": "2026-12-10 21:39:37.487314"
+     }
+    ],
+    "warehouse_kg": [
+     {
+      "warehouse": "Probe Supplier A Available - PRB",
+      "item": "PROBE-STOCK",
+      "kg": "10.000000"
+     },
+     {
+      "warehouse": "Probe Supplier A Held - PRB",
+      "item": "PROBE-STOCK",
+      "kg": "0.000000"
+     },
+     {
+      "warehouse": "Probe Supplier B Available - PRB",
+      "item": "PROBE-STOCK",
+      "kg": "0.000000"
+     },
+     {
+      "warehouse": "Probe Supplier B Committed - PRB",
+      "item": "PROBE-STOCK",
+      "kg": "7.000000"
+     }
+    ],
+    "gl_by_voucher": [
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Committed - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Committed - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "500.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "500.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "500.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "500.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "900.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "900.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "900.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "900.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "400.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "400.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Committed - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Committed - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "600.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "600.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "1000.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00001",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "1000.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00002",
+      "account": "Stock Adjustment - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00003",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Available - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier A Held - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Available - PRB",
+      "debit": "0.000000000",
+      "credit": "700.000000000"
+     },
+     {
+      "voucher": "MAT-STE-00004",
+      "account": "Probe Supplier B Committed - PRB",
+      "debit": "700.000000000",
+      "credit": "0.000000000"
+     }
+    ]
+   }
+  },
+  {
+   "step": "execute_replay",
+   "http": 200,
+   "body": "{\"message\":{\"native_refs\":[{\"doctype\":\"Stock Entry\",\"name\":\"MAT-STE-00004\"}],\"revision\":2,\"state\":\"Committed\",\"status\":\"ok\",\"supplier\":\"Probe Supplier B\"}}"
+  },
+  {
+   "step": "execute_conflict",
+   "http": 500,
+   "body": "{\"exception\":\"reserve_probe.probe.engine.ProbeError: operation_key reused with a different body\",\"exc_type\":\"ProbeError\",\"_exc_source\":\"reserve_probe (app)\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"apps/frappe/frappe/app.py\\\\\\\", line 134, in application\\\\n    response = frappe.api.handle(request)\\\\n  File \\\\\\\"apps/frappe/frappe/api/__init__.py\\\\\\\", line 63, in handle\\\\n    data = "
+  }
+ ],
+ "rollback_checks": {
+  "stock_entries": true,
+  "stock_entry_names": true,
+  "sle_rows": true,
+  "gl_rows": true,
+  "gl_debit": true,
+  "gl_credit": true,
+  "release_unchanged": true,
+  "warehouse_kg_unchanged": true,
+  "marker_absent": true
+ },
+ "success_checks": {
+  "one_new_stock_entry": true,
+  "four_new_sle_rows": true,
+  "gl_rows_increased": true,
+  "gl_balanced": true,
+  "marker_present": true,
+  "release_committed": true,
+  "old_hold_released": true,
+  "new_pool_committed": true
+ },
+ "replay_checks": {
+  "http_200": true,
+  "no_new_stock_entry": true,
+  "no_new_sle_rows": true,
+  "no_new_gl_rows": true
+ },
+ "conflict_http": 500,
+ "conflict_note": "An app-defined exception cannot set an HTTP status in Frappe, so the IDEMPOTENCY_CONFLICT surfaces as 500 with the machine code in the body. That is the measured behaviour, and it is what handoff s6 requires the BFF to normalise into 409.",
+ "two_leg_entry": [
+  {
+   "entry": "MAT-STE-00004",
+   "from": "Probe Supplier A Held - PRB",
+   "to": "Probe Supplier A Available - PRB",
+   "qty": "7.000000000"
+  },
+  {
+   "entry": "MAT-STE-00004",
+   "from": "Probe Supplier B Available - PRB",
+   "to": "Probe Supplier B Committed - PRB",
+   "qty": "7.000000000"
+  }
+ ],
+ "failures": [],
+ "status": "PASS"
+}

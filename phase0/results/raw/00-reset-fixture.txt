@@ -1,0 +1,9 @@
+/home/frappe/frappe-bench/apps/erpnext/erpnext/controllers/stock_controller.py:1568: V16ERPNextDeprecationWarning: This codepath was marked (DATE: unknown) deprecated for removal (from v16 onwards); note:
+ No instructions.
+
+  deprecation_warning("unknown", "v16", "No instructions.")
+/home/frappe/frappe-bench/apps/frappe/frappe/query_builder/utils.py:77: UserWarning: ORDER BY fields have been ignored because PostgreSQL requires them to appear in the SELECT list when using DISTINCT or GROUP BY.
+  return Engine().get_query(*args, **kwargs)
+{'cleared_stock_entries': 4}
+['A', 'B', 'C']
+[{'pool': 'A', 'moved': 10.0, 'before': 0.0, 'after': 10.0, 'entry': 'MAT-STE-00001'}, {'pool': 'B', 'moved': 7.0, 'before': 0.0, 'after': 7.0, 'entry': 'MAT-STE-00002'}, {'pool': 'C', 'moved': 0.0, 'available': 0.0}]

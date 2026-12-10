@@ -1,0 +1,228 @@
+{
+ "probe": "probe2_concurrency",
+ "scenarios": {
+  "A_two_vendors": {
+   "fixture": {
+    "A": 10,
+    "B": 7,
+    "C": 0
+   },
+   "race": {
+    "OP5-1": {
+     "http": 500,
+     "kind": "serialization_failure",
+     "body_len": 4166,
+     "body_head": "{\"exception\":\"\",\"exc_type\":\"SerializationFailure\",\"_exc_source\":\"reserve_probe (app)\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"apps/frappe/frappe/app.py\\\\\\\", line 134, in application\\"
+    },
+    "OP6-1": {
+     "http": 200,
+     "kind": "ok",
+     "body_len": 210,
+     "body_head": "{\"message\":{\"status\":\"ok\",\"cohort_key\":\"P6\",\"allocation_time\":\"2026-12-10 17:39:40.568899\",\"deadline\":\"2026-12-10 21:39:40.568899\",\"native_refs\":[{\"doctype\":\"Stock Entry\",\"name\":\"MAT-STE-00003\"}],\"rev"
+    }
+   },
+   "retry_same_key": {
+    "operation_key": "OP5-1",
+    "http": 200,
+    "kind": "ok",
+    "body_len": 210,
+    "body_head": "{\"message\":{\"status\":\"ok\",\"cohort_key\":\"P5\",\"allocation_time\":\"2026-12-10 17:39:40.725522\",\"deadline\":\"2026-12-10 21:39:40.725522\",\"native_refs\":[{\"doctype\":\"Stock Entry\",\"name\":\"MAT-STE-00004\"}],\"rev"
+   },
+   "readback": {
+    "warehouse_kg": {
+     "Probe Supplier A Available": 3.0,
+     "Probe Supplier A Held": 7.0,
+     "Probe Supplier B Available": 0.0,
+     "Probe Supplier B Held": 7.0
+    },
+    "releases": [
+     {
+      "name": "R5",
+      "state": "Pending Approval",
+      "pool": "B",
+      "revision": "1"
+     },
+     {
+      "name": "R6",
+      "state": "Pending Approval",
+      "pool": "A",
+      "revision": "1"
+     }
+    ],
+    "held_by_entry": [
+     {
+      "entry": "MAT-STE-00003",
+      "rows": "1",
+      "kg": "7.000000000"
+     },
+     {
+      "entry": "MAT-STE-00004",
+      "rows": "1",
+      "kg": "7.000000000"
+     }
+    ],
+    "gl_rows": 288
+   },
+   "checks": {
+    "two_holds_total_14kg": true,
+    "first_pool_retains_3kg": true,
+    "two_distinct_vendors_held": true,
+    "nothing_negative": true,
+    "nothing_held_twice": true
+   }
+  },
+  "B_sole_vendor": {
+   "fixture": {
+    "A": 10,
+    "B": 0,
+    "C": 0
+   },
+   "race": {
+    "OP7-1": {
+     "http": 200,
+     "kind": "ok",
+     "body_len": 210,
+     "body_head": "{\"message\":{\"status\":\"ok\",\"cohort_key\":\"P7\",\"allocation_time\":\"2026-12-10 17:39:41.430441\",\"deadline\":\"2026-12-10 21:39:41.430441\",\"native_refs\":[{\"doctype\":\"Stock Entry\",\"name\":\"MAT-STE-00002\"}],\"rev"
+    },
+    "OP8-1": {
+     "http": 500,
+     "kind": "serialization_failure",
+     "body_len": 4166,
+     "body_head": "{\"exception\":\"\",\"exc_type\":\"SerializationFailure\",\"_exc_source\":\"reserve_probe (app)\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"apps/frappe/frappe/app.py\\\\\\\", line 134, in application\\"
+    }
+   },
+   "readback": {
+    "warehouse_kg": {
+     "Probe Supplier A Available": 3.0,
+     "Probe Supplier A Held": 7.0
+    },
+    "releases": [
+     {
+      "name": "R7",
+      "state": "Pending Approval",
+      "pool": "A",
+      "revision": "1"
+     },
+     {
+      "name": "R8",
+      "state": "Waiting",
+      "pool": "",
+      "revision": "0"
+     }
+    ],
+    "held_by_entry": [
+     {
+      "entry": "MAT-STE-00002",
+      "rows": "1",
+      "kg": "7.000000000"
+     }
+    ],
+    "gl_rows": 300
+   },
+   "checks": {
+    "exactly_one_success": true,
+    "nothing_negative": true,
+    "held_at_most_7kg": true
+   }
+  },
+  "C_rate": {
+   "pairs": [
+    {
+     "attempt": 1,
+     "outcomes": {
+      "OPC1a": {
+       "http": 200,
+       "kind": "ok",
+       "body_len": 212,
+       "body_head": "{\"message\":{\"status\":\"ok\",\"cohort_key\":\"PC1a\",\"allocation_time\":\"2026-12-10 17:39:42.128715\",\"deadline\":\"2026-12-10 21:39:42.128715\",\"native_refs\":[{\"doctype\":\"Stock Entry\",\"name\":\"MAT-STE-00003\"}],\"r"
+      },
+      "OPC1b": {
+       "http": 500,
+       "kind": "serialization_failure",
+       "body_len": 4166,
+       "body_head": "{\"exception\":\"\",\"exc_type\":\"SerializationFailure\",\"_exc_source\":\"reserve_probe (app)\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"apps/frappe/frappe/app.py\\\\\\\", line 134, in application\\"
+      }
+     },
+     "successes": 1
+    },
+    {
+     "attempt": 2,
+     "outcomes": {
+      "OPC2a": {
+       "http": 500,
+       "kind": "serialization_failure",
+       "body_len": 4166,
+       "body_head": "{\"exception\":\"\",\"exc_type\":\"SerializationFailure\",\"_exc_source\":\"reserve_probe (app)\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"apps/frappe/frappe/app.py\\\\\\\", line 134, in application\\"
+      },
+      "OPC2b": {
+       "http": 200,
+       "kind": "ok",
+       "body_len": 212,
+       "body_head": "{\"message\":{\"status\":\"ok\",\"cohort_key\":\"PC2b\",\"allocation_time\":\"2026-12-10 17:39:42.698338\",\"deadline\":\"2026-12-10 21:39:42.698338\",\"native_refs\":[{\"doctype\":\"Stock Entry\",\"name\":\"MAT-STE-00003\"}],\"r"
+      }
+     },
+     "successes": 1
+    },
+    {
+     "attempt": 3,
+     "outcomes": {
+      "OPC3a": {
+       "http": 500,
+       "kind": "serialization_failure",
+       "body_len": 4166,
+       "body_head": "{\"exception\":\"\",\"exc_type\":\"SerializationFailure\",\"_exc_source\":\"reserve_probe (app)\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"apps/frappe/frappe/app.py\\\\\\\", line 134, in application\\"
+      },
+      "OPC3b": {
+       "http": 200,
+       "kind": "ok",
+       "body_len": 212,
+       "body_head": "{\"message\":{\"status\":\"ok\",\"cohort_key\":\"PC3b\",\"allocation_time\":\"2026-12-10 17:39:43.286229\",\"deadline\":\"2026-12-10 21:39:43.286229\",\"native_refs\":[{\"doctype\":\"Stock Entry\",\"name\":\"MAT-STE-00003\"}],\"r"
+      }
+     },
+     "successes": 1
+    },
+    {
+     "attempt": 4,
+     "outcomes": {
+      "OPC4a": {
+       "http": 200,
+       "kind": "ok",
+       "body_len": 212,
+       "body_head": "{\"message\":{\"status\":\"ok\",\"cohort_key\":\"PC4a\",\"allocation_time\":\"2026-12-10 17:39:43.894117\",\"deadline\":\"2026-12-10 21:39:43.894117\",\"native_refs\":[{\"doctype\":\"Stock Entry\",\"name\":\"MAT-STE-00003\"}],\"r"
+      },
+      "OPC4b": {
+       "http": 500,
+       "kind": "serialization_failure",
+       "body_len": 4166,
+       "body_head": "{\"exception\":\"\",\"exc_type\":\"SerializationFailure\",\"_exc_source\":\"reserve_probe (app)\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"apps/frappe/frappe/app.py\\\\\\\", line 134, in application\\"
+      }
+     },
+     "successes": 1
+    },
+    {
+     "attempt": 5,
+     "outcomes": {
+      "OPC5a": {
+       "http": 500,
+       "kind": "serialization_failure",
+       "body_len": 4166,
+       "body_head": "{\"exception\":\"\",\"exc_type\":\"SerializationFailure\",\"_exc_source\":\"reserve_probe (app)\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"apps/frappe/frappe/app.py\\\\\\\", line 134, in application\\"
+      },
+      "OPC5b": {
+       "http": 200,
+       "kind": "ok",
+       "body_len": 212,
+       "body_head": "{\"message\":{\"status\":\"ok\",\"cohort_key\":\"PC5b\",\"allocation_time\":\"2026-12-10 17:39:44.448857\",\"deadline\":\"2026-12-10 21:39:44.448857\",\"native_refs\":[{\"doctype\":\"Stock Entry\",\"name\":\"MAT-STE-00003\"}],\"r"
+      }
+     },
+     "successes": 1
+    }
+   ],
+   "pairs_with_exactly_one_success": 5,
+   "pairs_with_two_successes": 0,
+   "pairs_with_zero_successes": 0
+  }
+ },
+ "failures": [],
+ "status": "PASS"
+}

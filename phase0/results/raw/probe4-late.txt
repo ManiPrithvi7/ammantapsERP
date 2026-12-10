@@ -1,0 +1,4 @@
+
+=== E. approval after expiry must fail, and re-running expiry must not repeat stock ===
+  late approve -> http=404 {'exc_type': 'DoesNotExistError', '_server_messages': '["{\\"message\\":\\"Probe Release E4 not found\\",\\"as
+  second pass: [] sle 326->326 notices=0

@@ -11,6 +11,13 @@ from frappe.utils import flt, now_datetime
 COMPANY = "Probe Co"
 ABBR = "PRB"
 ITEM = "PROBE-STOCK"
+# `india_compliance` validates the HSN/SAC code on every Item whose
+# `is_sales_item` is set - and in ERPNext v16 BOTH `is_sales_item` and
+# `is_purchase_item` default to 1. The probe item is a plain stock item, so it
+# still needs a structurally valid HSN code and a matching GST HSN Code
+# record once the GST app is installed. 210690 is a real 6-digit HSN ("other
+# food preparations"); only the digit count is validated.
+HSN_CODE = "210690"
 # ERPNext 16.9.1 has no "Vendor" DocType at all - the procurement party is "Supplier".
 SUPPLIERS = ("Probe Supplier A", "Probe Supplier B", "Probe Supplier C")
 LAYERS = ("Available", "Held", "Committed")
@@ -130,8 +137,18 @@ def run():
 		item.is_purchase_item = 1
 		item.item_group = frappe.db.get_value("Item Group", {"is_group": 1}, "name") or "All Item Groups"
 		item.valuation_method = "FIFO"
+		item.gst_hsn_code = HSN_CODE
 		item.insert(ignore_permissions=True)
 		created.append(f"Item {ITEM}")
+
+	# The GST HSN Code master the Item points at. `set_taxes_from_hsn_code()`
+	# in india_compliance resolves it, so the Item cannot be saved without it.
+	if frappe.db.exists("DocType", "GST HSN Code") and not _exists("GST HSN Code", HSN_CODE):
+		hsn = frappe.new_doc("GST HSN Code")
+		hsn.hsn_code = HSN_CODE
+		hsn.description = "Probe fixture HSN code"
+		hsn.insert(ignore_permissions=True)
+		created.append(f"GST HSN Code {HSN_CODE}")
 
 	frappe.db.commit()
 	return {"created": created, "company": COMPANY, "item": ITEM, "suppliers": list(SUPPLIERS)}

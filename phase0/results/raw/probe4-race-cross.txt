@@ -1,0 +1,15 @@
+
+=== D. approval vs real expiry race (fires approve the moment the job is enqueued) ===
+  hold E5 -> http=200 {'status': 'ok', 'cohort_key': 'PC4-E5', 'allocation_time': '2026-12-10 17:46:52.188908', 'deadline': '2026-12
+  E5 deadline set to 2026-12-10 17:46:52.727792 (passes mid-storm)
+  approve#0 at 12:16:52.328Z -> http=200 {'status': 'ok', 'state': 'Committed', 'revision': 2, 'native_refs': [{'doctype': 'Stock E
+  approve#1 at 12:16:52.449Z -> http=500 {'exception': '', 'exc_type': 'SerializationFailure', '_exc_source': 'reserve_probe (app)'
+  approve#2 at 12:16:52.569Z -> http=500 reserve_probe.probe.engine.ProbeError: E5 is Committed
+  approve#3 at 12:16:52.689Z -> http=500 reserve_probe.probe.engine.ProbeError: E5 is Committed
+  approve#4 at 12:16:52.810Z -> http=500 reserve_probe.probe.engine.ProbeError: E5 is Committed
+  approve#5 at 12:16:52.930Z -> http=500 reserve_probe.probe.engine.ProbeError: E5 is Committed
+  approve#6 at 12:16:53.051Z -> http=500 reserve_probe.probe.engine.ProbeError: E5 is Committed
+  approve#7 at 12:16:53.171Z -> http=500 reserve_probe.probe.engine.ProbeError: E5 is Committed
+  release row: [{'name': 'E5', 'state': 'Committed', 'pool': 'A', 'deadline': datetime.datetime(2026, 12, 10, 17, 46, 52, 727792), 'revision': 2}]
+  hold=1 expire=0 approve=1 notices=0
+  [after race] Probe Supplier A Available=4 | Probe Supplier A Committed=6 | Probe Supplier A Held=0 | Probe Supplier B Available=7

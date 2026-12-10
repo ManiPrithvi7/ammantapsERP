@@ -1,0 +1,10 @@
+=== clock / scheduler preconditions ===
+  site time_zone default: None | container local: 2026-12-10 12:09:47.871386 | container UTC: 2026-12-10 12:09:47.871393+00:00
+  frappe now_datetime(): 2026-12-10 17:39:47.871606 | db now() at UTC: 2026-12-10 12:09:47.877019
+  docker date -u: 2026-12-10 12:09:47
+  Scheduled Job Type: [{'name': '1bdvf129bq', 'frequency': 'Cron', 'cron_format': '* * * * *', 'last_execution': datetime.datetime(2026, 12, 10, 17, 38, 58, 519671), 'create_log': 1, 'stopped': 0}]
+  create_log already 1
+  scheduler disabled? False | tick=60s
+  queues: default=home-frappe-frappe-bench:default depth=7
+  [prep] status=JobStatus.FINISHED origin=home-frappe-frappe-bench:default enqueued=2026-12-10 12:08:58.293362+00:00 started=2026-12-10 12:08:58.297713+00:00 ended=2026-12-10 12:08:58.524255+00:00
+  [prep] enqueue->start = 0.00s   [prep] start->end = 0.23s

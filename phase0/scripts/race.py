@@ -12,6 +12,7 @@ import urllib.request
 
 BASE = "http://backend:8000/api/method/reserve_probe.probe.api"
 TOKEN = open("/tmp/probe_api_token").read().strip()
+SECRET = open("/tmp/probe_api_secret").read().strip()
 HOST = "probe.localhost"
 
 
@@ -19,7 +20,11 @@ def call(method, body):
 	req = urllib.request.Request(
 		f"{BASE}.{method}",
 		data=json.dumps(body).encode(),
-		headers={"Host": HOST, "Authorization": f"token {TOKEN}", "Content-Type": "application/json"},
+		headers={
+			"Host": HOST,
+			"Authorization": f"token {TOKEN}:{SECRET}",
+			"Content-Type": "application/json",
+		},
 		method="POST",
 	)
 	try:

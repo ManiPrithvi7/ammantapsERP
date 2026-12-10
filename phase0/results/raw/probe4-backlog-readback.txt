@@ -1,0 +1,9 @@
+
+=== C. outage recovery: overdue release must not expire; after restart exactly once ===
+  release row: {'name': 'E3', 'state': 'Pending Approval', 'pool': 'A', 'deadline': datetime.datetime(2026, 12, 10, 17, 41, 5, 563406), 'revision': 1}
+  [backlog] status=JobStatus.FINISHED origin=home-frappe-frappe-bench:default enqueued=2026-12-10 12:10:58.322957+00:00 started=2026-12-10 12:11:02.552904+00:00 ended=2026-12-10 12:11:03.096488+00:00
+  [backlog] enqueue->start = 4.23s   [backlog] start->end = 0.54s
+  queue depth: default=7
+  hold=1 expire=0 approve=0 notifications=0 sle=304
+  job logs this run window: (('Complete', datetime.datetime(2026, 12, 10, 17, 41, 2, 643054), datetime.datetime(2026, 12, 10, 17, 41, 3, 94774)), ('Complete', datetime.datetime(2026, 12, 10, 17, 39, 58, 861724), datetime.datetime(2026, 12, 10, 17, 39, 59, 311862)), ('Complete', datetime.datetime(2026, 12, 10, 17, 38, 58, 384075), datetime.datetime(2026, 12, 10, 17, 38, 58, 523087)))
+  [readback] Probe Supplier A Available=4 | Probe Supplier A Held=6 | Probe Supplier B Available=7

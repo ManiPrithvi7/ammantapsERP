@@ -1,0 +1,2 @@
+outage_opened_utc: 2026-12-10T12:11:15Z
+outage_closed_utc: 2026-12-10T12:14:37Z

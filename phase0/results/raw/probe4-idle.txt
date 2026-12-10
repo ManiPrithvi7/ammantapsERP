@@ -1,0 +1,13 @@
+
+=== A. overdue release expires via cron -> default worker, system idle ===
+  hold E1 -> http=200 {'status': 'ok', 'cohort_key': 'PC4-E1', 'allocation_time': '2026-12-10 17:39:49.150072', 'deadline': '2026-12
+  E1 deadline set to 2026-12-10 17:39:47.274972 (naive site clock)
+  observed Expired at 2026-12-10T12:10:00.285+00:00
+  due -> stock released = 13.01s (site clock is 5:29:59.999999 ahead of UTC)
+  [idle] status=JobStatus.FINISHED origin=home-frappe-frappe-bench:default enqueued=2026-12-10 12:09:58.311015+00:00 started=2026-12-10 12:09:58.769884+00:00 ended=2026-12-10 12:09:59.312873+00:00
+  [idle] enqueue->start = 0.46s   [idle] start->end = 0.54s
+  job log of5c24ihei status=Complete start=2026-12-10 17:39:58.861724 complete=2026-12-10 17:39:59.311862 runtime=0.45s
+  job log ns8i42eego status=Complete start=2026-12-10 17:38:58.384075 complete=2026-12-10 17:38:58.523087 runtime=0.14s
+  release row: {'name': 'E1', 'state': 'Expired', 'pool': 'A', 'deadline': None, 'revision': 2}
+  expiry movements: (('MAT-STE-00004', datetime.datetime(2026, 12, 10, 17, 39, 59, 53877)),)  sle 280->282  notifications=1
+  [after expiry] Probe Supplier A Available=10 | Probe Supplier A Held=0 | Probe Supplier B Available=7

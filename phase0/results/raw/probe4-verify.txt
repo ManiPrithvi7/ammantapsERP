@@ -1,0 +1,8 @@
+
+=== readback ===
+  releases: [{'name': 'E3', 'state': 'Expired', 'pool': 'A', 'deadline': None, 'revision': 2}]
+  E3: hold_moves=1 expire_moves=1 approve_moves=0 notices=1
+  [verify] status=JobStatus.FINISHED origin=home-frappe-frappe-bench:default enqueued=2026-12-10 12:15:38.020279+00:00 started=2026-12-10 12:15:39.613982+00:00 ended=2026-12-10 12:15:40.172239+00:00
+  [verify] enqueue->start = 1.59s   [verify] start->end = 0.56s
+  depth: default=0 long=0 short=0
+  [verify] Probe Supplier A Available=10 | Probe Supplier A Held=0 | Probe Supplier B Available=7

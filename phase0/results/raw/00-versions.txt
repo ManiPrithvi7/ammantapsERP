@@ -1,0 +1,19 @@
+captured_utc: 2026-12-10T12:09:35Z
+--- host ---
+Linux statsnapp 7.0.0-38-generic #38~24.04.4-Ubuntu SMP PREEMPT_DYNAMIC Mon Sep 14 16:37:11 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+Docker version 29.8.2, build 7fc2dff
+--- upstream base image digest ---
+sha256:95a1e2d942905bfa87929cbec7559e50e76a99a8ad5b771e92f1dbd4c499c481
+--- derived harness image ---
+sha256:1b79f7dcfb333670d5927acb2881e5356d81dcfe9d159266f0ad7a125cebc717
+--- db/cache images ---
+postgres:16-alpine sha256:a5074487380d4e686036ce61ed6f2d363939ae9a0c40123d1a9e3bb3a5f344b4
+redis:7-alpine sha256:8b81dd37ff027bec4e516d41acfbe9fe2460070dc6d4a4570a2ac5b9d59df065
+--- running site ---
+site: probe.localhost
+frappe: 16.65.0
+apps: ['frappe', 'erpnext', 'reserve_probe', 'india_compliance']
+db_type: postgres
+db_version: 16.11
+patch_log_rows: 994
+skipped_patches: ()

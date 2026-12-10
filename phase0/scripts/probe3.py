@@ -20,6 +20,7 @@ from reserve_probe.probe import engine
 
 BASE = "http://backend:8000/api/method/reserve_probe.probe.api"
 TOKEN = open("/tmp/probe_api_token").read().strip()
+SECRET = open("/tmp/probe_api_secret").read().strip()
 
 
 def http(method, body):
@@ -28,7 +29,7 @@ def http(method, body):
 		data=json.dumps(body).encode(),
 		headers={
 			"Host": "probe.localhost",
-			"Authorization": f"token {TOKEN}",
+			"Authorization": f"token {TOKEN}:{SECRET}",
 			"Content-Type": "application/json",
 		},
 		method="POST",
@@ -73,12 +74,33 @@ def counts():
 
 
 def reset(balances, releases):
+	"""Return the fixture to a clean state: no ops, no releases, no stock movements.
+
+	Every phase has to start from the same state, otherwise the previous phase's
+	held quantities leak into the next phase's stock readback and the printed
+	kg numbers stop meaning anything. Cancelling the fixture Stock Entries also
+	exercises the Stock Entry cancel path (Stock Ledger repost), which is where
+	the blocker-F `get_items_to_be_repost()` GroupingError used to kill the run.
+	"""
 	for dt in ("Probe Release", "Probe Op"):
 		for n in frappe.get_all(dt, pluck="name"):
 			frappe.delete_doc(dt, n, force=True, ignore_permissions=True)
+	for n in frappe.get_all("Stock Entry", filters={"company": "Probe Co", "docstatus": ["!=", 2]}, pluck="name"):
+		entry = frappe.get_doc("Stock Entry", n)
+		if entry.docstatus == 1:
+			entry.cancel()
+		frappe.delete_doc("Stock Entry", n, force=True, ignore_permissions=True)
+	frappe.db.commit()
 	for n in frappe.get_all("Probe Pool", pluck="name"):
 		frappe.db.set_value("Probe Pool", n, "last_allocated_at", None)
 	frappe.db.commit()
+	provision.make_pools(
+		[
+			{"code": "A", "supplier": "Probe Supplier A", "baseline_kg": 10},
+			{"code": "B", "supplier": "Probe Supplier B", "baseline_kg": 10},
+			{"code": "C", "supplier": "Probe Supplier C", "baseline_kg": 10},
+		]
+	)
 	provision.set_balances(balances)
 	for code, qty in releases:
 		print(" ", http("seed_release", {
